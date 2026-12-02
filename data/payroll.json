@@ -1,0 +1,1264 @@
+{
+  "settings": {
+    "shopName": "Hofer's Mobile Mechanics LLC",
+    "localTrip": 15,
+    "extendedTrip": 35,
+    "mileageRate": 0.7,
+    "weekStartsOn": 1
+  },
+  "techs": [
+    {
+      "id": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "firstName": "Lonnie",
+      "lastName": "Gonzales",
+      "phone": "",
+      "email": "",
+      "address": "1027 S Whitney St, Aransas Pass, TX 78336",
+      "hourlyRate": 25,
+      "commissionRate": 0.05,
+      "payMethod": "zelle",
+      "initials": "LG",
+      "active": true,
+      "startedOn": "2026-10-01"
+    }
+  ],
+  "orders": [
+    {
+      "id": "150d38c9-f914-430a-b241-5bf9bc61a81d",
+      "roNumber": "767",
+      "completedOn": "2026-10-19",
+      "customerName": "Rick Lehouillier",
+      "vehicle": "2012 Ram 2500",
+      "lines": [
+        {
+          "id": "6d914bae-4968-4c61-b749-474e4f6549d2",
+          "name": "Power Steering Pump Replacement",
+          "billedHours": 1.3,
+          "laborAmount": 162.4,
+          "earnableHours": 1.3,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "extended",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "d41b7160-8330-4672-99cf-b0eb2aa82b45",
+      "roNumber": "772",
+      "completedOn": "2026-10-20",
+      "customerName": "Cindy Waddell",
+      "vehicle": "2020 Jeep Wrangler",
+      "lines": [
+        {
+          "id": "5937a83b-c99c-434c-97a2-2a643b29b2c8",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "d884c789-3a51-4de6-b228-a339fa16c19d",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "56e730c0-af99-44e2-a95e-ca2c046ec851",
+          "name": "BATTERY SERVICE",
+          "billedHours": 2.6,
+          "laborAmount": 250,
+          "earnableHours": 2.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "b6cd1de8-28f9-45b5-a95c-49571526c33a",
+      "roNumber": "771",
+      "completedOn": "2026-10-21",
+      "customerName": "Joseph Gonzales",
+      "vehicle": "2010 Buick LaCrosse",
+      "lines": [
+        {
+          "id": "b77a16e1-b7db-4508-9003-c1ff3cf03ef5",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "0f519d23-825b-4db9-97f4-b72b05fbb0f3",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 1.6,
+          "laborAmount": 125,
+          "earnableHours": 1.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "00a19376-6c86-4d55-bfaa-cd6f00b11454",
+      "roNumber": "770",
+      "completedOn": "2026-10-22",
+      "customerName": "Rogelio Santa Cruz",
+      "vehicle": "2014 Chevrolet Equinox",
+      "lines": [
+        {
+          "id": "e23acba0-d95e-42e1-a7fc-c78c12817fa0",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "199a7159-d210-460e-94ec-76aaaf3dd68d",
+          "name": "LEVEL 1 DIAGNOSTICS P0420",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "8aa9bc35-2b89-4d73-8736-394f78ba1595",
+          "name": "LEVEL 1 DIAGNOSTICS U0101",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "aca6e8eb-3386-45f1-a562-27b0ef75b5f4",
+          "name": "ENGINE MOTOR MOUNTS",
+          "billedHours": 5.4,
+          "laborAmount": 600,
+          "earnableHours": 5.4,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": 40.25,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "94c67472-3714-4cf9-b7c7-3ebddd842304",
+      "roNumber": "769",
+      "completedOn": "2026-10-23",
+      "customerName": "Tony Arredondo",
+      "vehicle": "2019 Toyota Tundra",
+      "lines": [
+        {
+          "id": "f1747964-9dde-4edb-adc7-3ae088c020e1",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "1efe5a05-994b-4c13-994c-8fa415dcb8bc",
+          "name": "WARRANTY-FUEL PUMP R&R",
+          "billedHours": 2.6,
+          "laborAmount": 250,
+          "earnableHours": 2.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "01402b84-5a64-4e87-bc97-a7bba53af7f8",
+      "roNumber": "776",
+      "completedOn": "2026-10-24",
+      "customerName": "Beatrice Martinez",
+      "vehicle": "2022 Honda Passport",
+      "lines": [
+        {
+          "id": "03effde8-1fe7-4743-9717-da8a1118eb43",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "746fcb59-ff40-4d6c-a0c2-7b7bb64cff94",
+          "name": "Battery Replacement",
+          "billedHours": 1.2,
+          "laborAmount": 75,
+          "earnableHours": 1.2,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "66567f29-ce23-46a6-909d-f1d1ac85986b",
+      "roNumber": "781",
+      "completedOn": "2026-10-25",
+      "customerName": "Tim Doogs",
+      "vehicle": "2009 Ford E-350 Super Duty",
+      "lines": [
+        {
+          "id": "6be7593f-7659-4fab-948d-bd02beb0993d",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "a9cd50fd-47ed-44dc-97bd-f1d4640dbfa0",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "fb439a41-7c28-490e-897d-c5d27d264e73",
+          "name": "Repair service - shifter",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "f05f8fb0-eb22-4d79-a7a2-142ac34c199d",
+          "name": "Brake light switch",
+          "billedHours": 5.2,
+          "laborAmount": 575,
+          "earnableHours": 5.2,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [
+        {
+          "id": "7176fc2d-8511-420f-b310-a34b83bc9269",
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "label": "Travel-Non Local Parts Pick up",
+          "amount": 50
+        }
+      ],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "b687b3f3-bded-469c-a103-3df31ebf125b",
+      "roNumber": "765",
+      "completedOn": "2026-10-27",
+      "customerName": "NICHOLAS RISLEY",
+      "vehicle": "2005 Chevrolet Express 1500",
+      "lines": [
+        {
+          "id": "6ff31cba-faac-4ede-a262-f7189b47c329",
+          "name": "Brake Line Repair",
+          "billedHours": 1.8,
+          "laborAmount": 225,
+          "earnableHours": 1.8,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "81a5a8bf-aeb4-41a6-9c95-717c10972312",
+      "roNumber": "783",
+      "completedOn": "2026-10-28",
+      "customerName": "Shannon Moore",
+      "vehicle": "2005 GMC Sierra 2500 HD",
+      "lines": [
+        {
+          "id": "15f7699a-e6ae-4985-9c23-ee6b6bc30fec",
+          "name": "Coolant pipe",
+          "billedHours": 1,
+          "laborAmount": 0,
+          "earnableHours": 1,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [
+        {
+          "id": "270b4b54-d6d2-4cd2-8ff4-934514cf3794",
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "label": "Travel",
+          "amount": 15
+        }
+      ],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "40285772-bb4c-4343-9caf-70ff2bfa8810",
+      "roNumber": "784",
+      "completedOn": "2026-10-30",
+      "customerName": "Pamela Barnett",
+      "vehicle": "2014 Dodge Charger",
+      "lines": [
+        {
+          "id": "c1d81c16-614a-4551-90d0-57ce26145f05",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "977dbe6f-95e6-41b1-838b-479cdff1c59b",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 1.6,
+          "laborAmount": 125,
+          "earnableHours": 1.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": 40.25,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "5741da08-5c99-44d5-9df8-1db620cd0bc2",
+      "roNumber": "790",
+      "completedOn": "2026-11-06",
+      "customerName": "Noel Stephenson",
+      "vehicle": "2014 Jeep Wrangler",
+      "lines": [
+        {
+          "id": "1ada4a51-c79b-448e-b4f8-c891baef83ab",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "e59120cb-b8a9-47df-b196-789a9e1e93b6",
+          "name": "Valve cover gasket",
+          "billedHours": 3.1,
+          "laborAmount": 312.4,
+          "earnableHours": 3.1,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "cbd79c9f-1838-4bcf-987e-541dd7b3fb75",
+      "roNumber": "791",
+      "completedOn": "2026-11-07",
+      "customerName": "Zeb Alexander",
+      "vehicle": "2020 BOAT Trailer",
+      "lines": [
+        {
+          "id": "e368f895-bc34-42c0-ab0c-49058cb9f967",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "7ddc71c2-306f-4d69-a9eb-fb505c0891c2",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 1.6,
+          "laborAmount": 125,
+          "earnableHours": 1.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "20156420-9337-4dcf-a770-4052aeae271c",
+      "roNumber": "784a",
+      "completedOn": "2026-11-07",
+      "customerName": "Pamela Barnett",
+      "vehicle": "2014 Dodge Charger",
+      "lines": [
+        {
+          "id": "f041aef6-a747-44f7-8770-06302f9cf76b",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "eaf4d757-b357-4418-809f-59f8f77ee27f",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "a02c829a-c69c-4762-8da5-47fc65d1b2ea",
+          "name": "Fuel Pump Replacement",
+          "billedHours": 1.3,
+          "laborAmount": 162.4,
+          "earnableHours": 1.3,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": 40.25,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "b03d63c3-8b76-4e99-8cc2-efc7b53424a2",
+      "roNumber": "796",
+      "completedOn": "2026-11-13",
+      "customerName": "Don Velzer",
+      "vehicle": "2020 Jeep Gladiator",
+      "lines": [
+        {
+          "id": "79fb1f93-f486-4a3c-918c-78ebd1a7cb69",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "d66e9370-d6a1-48bc-99b8-206ed88f0d54",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "d000cab0-4219-4366-bcaf-574012d4b44c",
+          "name": "Replace Battery",
+          "billedHours": 1.7,
+          "laborAmount": 212.4,
+          "earnableHours": 1.7,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "19e797d6-1636-4eba-b778-4de5354f6a4c",
+      "roNumber": "793",
+      "completedOn": "2026-11-13",
+      "customerName": "Ronald Pizzi",
+      "vehicle": "2019 Ram 1500",
+      "lines": [
+        {
+          "id": "1782e71f-6667-4b0b-971c-b50c5762baef",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "db35dedc-7c5b-4e74-8731-e5bee8f7314c",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "2246130d-5e6e-4a2e-8aec-fa7251c94071",
+          "name": "Starter Replacement",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "97d03264-fc22-4b95-bdd4-ab0609382b41",
+          "name": "Radio Frequency Hub",
+          "billedHours": 2.7,
+          "laborAmount": 337.6,
+          "earnableHours": 2.7,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "bdd2730f-05cf-4460-81c2-059a2b38c067",
+      "roNumber": "792",
+      "completedOn": "2026-11-13",
+      "customerName": "Ruiz Isaac",
+      "vehicle": "2004 Nissan Frontier",
+      "lines": [
+        {
+          "id": "d6a42acf-b41e-4ee5-a44f-e9c76a40d022",
+          "name": "Check-In Inspection",
+          "billedHours": 0,
+          "laborAmount": 0,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "56b672de-6537-475d-8416-7c6097f3e491",
+          "name": "LEVEL 1 DIAGNOSTICS",
+          "billedHours": 1.6,
+          "laborAmount": 125,
+          "earnableHours": 1.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": ""
+    },
+    {
+      "id": "fc6afda0-23ab-48a1-981b-008aa88423bb",
+      "roNumber": "798",
+      "completedOn": "",
+      "customerName": "Ysenia Granados",
+      "vehicle": "",
+      "lines": [
+        {
+          "id": "7649f000-5ef6-4eb8-8e06-9e32bf37b36d",
+          "name": "Battery replacement, diagnostics, and check-in inspection",
+          "billedHours": 2.3,
+          "laborAmount": 212.6,
+          "earnableHours": 2.3,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": null,
+      "historyWeek": "2026-11-16"
+    },
+    {
+      "id": "eed3ccbd-4129-4446-9ca6-64acaab355fb",
+      "roNumber": "799",
+      "completedOn": "",
+      "customerName": "William Boyce",
+      "vehicle": "Honda CR-V",
+      "lines": [
+        {
+          "id": "32cb9671-b63f-4c51-bb0e-b1d0ce800fdc",
+          "name": "Diagnostics and check-in inspection",
+          "billedHours": 1.6,
+          "laborAmount": 125,
+          "earnableHours": 1.6,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": null,
+      "historyWeek": "2026-11-16"
+    },
+    {
+      "id": "dc726fcf-0c83-477c-8c3d-10c00562085f",
+      "roNumber": "800",
+      "completedOn": "",
+      "customerName": "Juanita LaHaye",
+      "vehicle": "",
+      "lines": [
+        {
+          "id": "93760fef-dc67-43c2-bea0-80e68d446f26",
+          "name": "",
+          "billedHours": 0,
+          "laborAmount": 425,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": 141.25,
+      "historyWeek": "2026-11-23"
+    },
+    {
+      "id": "9c4f8fe9-0227-4bc3-91ca-0abbcb8c69eb",
+      "roNumber": "802",
+      "completedOn": "",
+      "customerName": "Kristin Gutierrez",
+      "vehicle": "",
+      "lines": [
+        {
+          "id": "8510d380-8c65-48a1-9ad9-85113da7d315",
+          "name": "",
+          "billedHours": 0,
+          "laborAmount": 250,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": 92.5,
+      "historyWeek": "2026-11-23"
+    },
+    {
+      "id": "897a184e-7e21-4fe2-b2bb-7413c88d6aac",
+      "roNumber": "806",
+      "completedOn": "",
+      "customerName": "Luis Picanes",
+      "vehicle": "",
+      "lines": [
+        {
+          "id": "b98e934d-dede-4621-894d-076b8eae7788",
+          "name": "",
+          "billedHours": 0,
+          "laborAmount": 150,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": 67.5,
+      "historyWeek": "2026-11-23"
+    },
+    {
+      "id": "7cd4060a-c8b8-4d9a-844c-62e560616445",
+      "roNumber": "808",
+      "completedOn": "",
+      "customerName": "Jeff Parsons",
+      "vehicle": "",
+      "lines": [
+        {
+          "id": "ac538136-f54c-48d8-9f00-ef130a09d1f9",
+          "name": "",
+          "billedHours": 0,
+          "laborAmount": 198,
+          "earnableHours": 0,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 15,
+        "extendedTrip": 35,
+        "mileageRate": 0.7
+      },
+      "sourceText": "",
+      "historicalTotal": 89.9,
+      "historyWeek": "2026-11-23"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "9df200c8-e354-4472-af82-bad41ac0b8b8",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "150d38c9-f914-430a-b241-5bf9bc61a81d",
+      "amount": 75.62,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-22",
+      "kind": "daily"
+    },
+    {
+      "id": "abdd5458-f369-4cd7-894b-f48860a26f27",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "94c67472-3714-4cf9-b7c7-3ebddd842304",
+      "amount": 92.5,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-23",
+      "kind": "daily"
+    },
+    {
+      "id": "aeb92aeb-b40f-4fc2-8d8d-f8fc7e3803e3",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "00a19376-6c86-4d55-bfaa-cd6f00b11454",
+      "amount": 205.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-22",
+      "kind": "daily"
+    },
+    {
+      "id": "9b12859d-b31e-488a-a8a5-f0a4c417036c",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "b6cd1de8-28f9-45b5-a95c-49571526c33a",
+      "amount": 61.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-22",
+      "kind": "daily"
+    },
+    {
+      "id": "4cef1f37-fc44-4bd2-9e73-ba9bc35fa68d",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "d41b7160-8330-4672-99cf-b0eb2aa82b45",
+      "amount": 92.5,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-22",
+      "kind": "daily"
+    },
+    {
+      "id": "6c1cc03d-9509-43d7-9a1c-d2ccdd4a86b8",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "01402b84-5a64-4e87-bc97-a7bba53af7f8",
+      "amount": 48.75,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-24",
+      "kind": "daily"
+    },
+    {
+      "id": "4358f82e-ba0d-4d69-b69f-cc245a2049bd",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "66567f29-ce23-46a6-909d-f1d1ac85986b",
+      "amount": 20,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-25",
+      "kind": "advance"
+    },
+    {
+      "id": "0d44d780-13d6-4e43-b587-d431a9661d54",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "66567f29-ce23-46a6-909d-f1d1ac85986b",
+      "amount": 203.75,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-10-25",
+      "kind": "daily"
+    },
+    {
+      "id": "2c4b1ffe-feb7-4eb9-880b-f391f7c176e6",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "b687b3f3-bded-469c-a103-3df31ebf125b",
+      "amount": 71.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-01",
+      "kind": "week"
+    },
+    {
+      "id": "5f9d99b4-b185-4d01-9099-b621669b4851",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "81a5a8bf-aeb4-41a6-9c95-717c10972312",
+      "amount": 55,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-01",
+      "kind": "week"
+    },
+    {
+      "id": "060e662d-28d3-4688-868e-1b36c96daec5",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "40285772-bb4c-4343-9caf-70ff2bfa8810",
+      "amount": 86.5,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-01",
+      "kind": "week"
+    },
+    {
+      "id": "32f75511-7f4d-4ce4-8d7e-c66a2953eb14",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "5741da08-5c99-44d5-9df8-1db620cd0bc2",
+      "amount": 40,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-06",
+      "kind": "advance"
+    },
+    {
+      "id": "5ea4e790-0c1f-4226-9c4e-2a678d081432",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "5741da08-5c99-44d5-9df8-1db620cd0bc2",
+      "amount": 68.12,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-08",
+      "kind": "week"
+    },
+    {
+      "id": "62135ecd-a8e5-49d0-a81d-b4e44642b054",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "cbd79c9f-1838-4bcf-987e-541dd7b3fb75",
+      "amount": 61.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-08",
+      "kind": "week"
+    },
+    {
+      "id": "a26c37c1-1d31-47c1-9064-a016c4f52840",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "20156420-9337-4dcf-a770-4052aeae271c",
+      "amount": 80.87,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-08",
+      "kind": "week"
+    },
+    {
+      "id": "8df8cb69-714c-46f8-b858-317b2ede0f2b",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "b03d63c3-8b76-4e99-8cc2-efc7b53424a2",
+      "amount": 68.12,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-15",
+      "kind": "week"
+    },
+    {
+      "id": "36a29c43-ccbf-4f95-b239-845d0163ce48",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "19e797d6-1636-4eba-b778-4de5354f6a4c",
+      "amount": 46,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-13",
+      "kind": "advance"
+    },
+    {
+      "id": "54189b04-fa75-45d2-a715-6859756a1af7",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "19e797d6-1636-4eba-b778-4de5354f6a4c",
+      "amount": 53.38,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-15",
+      "kind": "week"
+    },
+    {
+      "id": "e8539c7a-b423-4e2d-9c8b-43245bf62183",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "bdd2730f-05cf-4460-81c2-059a2b38c067",
+      "amount": 61.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-15",
+      "kind": "week"
+    },
+    {
+      "id": "2dd4d2cb-7b3c-47c1-baed-544075203fee",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "fc6afda0-23ab-48a1-981b-008aa88423bb",
+      "amount": 83.13,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-22",
+      "kind": "week"
+    },
+    {
+      "id": "2c663495-5ae7-4d23-95a8-5dfb3819c47d",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "eed3ccbd-4129-4446-9ca6-64acaab355fb",
+      "amount": 61.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-22",
+      "kind": "week"
+    },
+    {
+      "id": "99abfa0a-82cf-477c-a232-892850689b2d",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "dc726fcf-0c83-477c-8c3d-10c00562085f",
+      "amount": 141.25,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-29",
+      "kind": "week"
+    },
+    {
+      "id": "c36b04e3-2564-45dd-ba75-bbd14a4da90d",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "9c4f8fe9-0227-4bc3-91ca-0abbcb8c69eb",
+      "amount": 92.5,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-29",
+      "kind": "week"
+    },
+    {
+      "id": "441d0af9-0ff1-46d2-a52e-e2c3920dae88",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "897a184e-7e21-4fe2-b2bb-7413c88d6aac",
+      "amount": 67.5,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-29",
+      "kind": "week"
+    },
+    {
+      "id": "60df38a9-7d78-4f1c-a25f-9472fd280642",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "7cd4060a-c8b8-4d9a-844c-62e560616445",
+      "amount": 89.9,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-29",
+      "kind": "week"
+    },
+    {
+      "id": "6f782764-db7d-49bd-8fd8-550ab6aaffa3",
+      "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "orderId": "",
+      "amount": 60,
+      "method": "zelle",
+      "confirmation": "",
+      "paidOn": "2026-11-29",
+      "kind": "advance",
+      "weekOf": "2026-11-23",
+      "includedInSettlement": true
+    }
+  ],
+  "changelog": []
+}
