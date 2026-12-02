@@ -1,12 +1,33 @@
 import { useMemo, useState } from "react";
-import { payForTech, resolveRates, shopRatesFor, techDisplayName, tripDollars } from "../calc";
+import { DecimalInput } from "../components/DecimalInput";
+import { effectiveTravelTech, linePortions, payForTech, resolveRates, techDisplayName, tripDollars, tripRatesFor } from "../calc";
 import { todayIso } from "../dates";
 import { uid } from "../id";
-import { money, percentLabel } from "../money";
+import { money, percentLabel, roundMoney } from "../money";
 import { parseRepairOrderText } from "../pdfExtract";
 import { parsePdfFile } from "../readPdf";
 import { useStore } from "../store";
-import { METHOD_LABEL, type JobLine, type Reimbursement, type RepairOrder, type TravelKind } from "../types";
+import { METHOD_LABEL, type JobLine, type OrderTrip, type Reimbursement, type RepairOrder, type SectionShare, type TravelKind } from "../types";
+
+type ExtraTrip = {
+  id: string;
+  techId: string;
+  travelKind: TravelKind;
+  additionalMiles: string;
+  overrideText: string;
+};
+
+function extraTripsFrom(order?: RepairOrder): ExtraTrip[] {
+  const trips = order?.trips ?? [];
+  if (trips.length < 2) return [];
+  return trips.slice(1).map((trip) => ({
+    id: trip.id,
+    techId: trip.techId,
+    travelKind: trip.travelKind,
+    additionalMiles: String(trip.additionalMiles ?? 0),
+    overrideText: trip.tripOverride == null ? "" : String(trip.tripOverride),
+  }));
+}
 
 function blankLine(): JobLine {
   return { id: uid(), name: "", billedHours: 0, laborAmount: 0, earnableHours: 0, techId: "" };
@@ -36,8 +57,10 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
   const existing = data.orders.find((order) => order.id === orderId);
   const [draft, setDraft] = useState<RepairOrder>(existing ?? blankOrder);
   const [overrideText, setOverrideText] = useState(existing?.tripOverride == null ? "" : String(existing.tripOverride));
+  const [extraTrips, setExtraTrips] = useState<ExtraTrip[]>(() => extraTripsFrom(existing));
   const [notice, setNotice] = useState("");
   const [reading, setReading] = useState(false);
+  const [acceptDuplicate, setAcceptDuplicate] = useState("");
 
   function patch(partial: Partial<RepairOrder>) {
     setDraft((current) => ({ ...current, ...partial }));
@@ -57,18 +80,38 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
     }));
   }
 
-  const previewOrder = useMemo<RepairOrder>(
-    () => ({ ...draft, tripOverride: overrideText.trim() === "" ? null : Number(overrideText) || 0 }),
-    [draft, overrideText],
-  );
+  const previewOrder = useMemo<RepairOrder>(() => {
+    const primaryOverride = overrideText.trim() === "" ? null : Number(overrideText) || 0;
+    const trips: OrderTrip[] | undefined = extraTrips.length
+      ? [
+          {
+            id: "primary",
+            techId: draft.travelTechId,
+            travelKind: draft.travelKind,
+            additionalMiles: Number(draft.additionalMiles) || 0,
+            tripOverride: primaryOverride,
+          },
+          ...extraTrips.map((trip) => ({
+            id: trip.id,
+            techId: trip.techId,
+            travelKind: trip.travelKind,
+            additionalMiles: Number(trip.additionalMiles) || 0,
+            tripOverride: trip.overrideText.trim() === "" ? null : Number(trip.overrideText) || 0,
+          })),
+        ]
+      : undefined;
+    return { ...draft, tripOverride: primaryOverride, trips };
+  }, [draft, extraTrips, overrideText]);
   const previews = data.techs
     .map((tech) => {
       const pay = payForTech(previewOrder, tech, { settings: data.settings, payouts: data.payouts });
       return pay ? { tech, pay } : null;
     })
     .filter((row): row is NonNullable<typeof row> => row != null);
-  const tripTech = data.techs.find((tech) => tech.id === previewOrder.travelTechId);
-  const trip = tripTech ? tripDollars(previewOrder, data.settings, tripTech.id) : 0;
+  const tripTechId = previewOrder.travelTechId || effectiveTravelTech(previewOrder);
+  const tripTech = data.techs.find((tech) => tech.id === tripTechId);
+  const tripRates = tripRatesFor(previewOrder, tripTech, data.settings);
+  const trip = tripTech ? tripDollars(previewOrder, data.settings, tripTech) : 0;
   const payments = data.payouts.filter((payout) => payout.orderId === draft.id);
 
   async function onPdf(file: File) {
@@ -122,15 +165,57 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
     const lines = draft.lines
       .map((line) => ({ ...line, name: line.name.trim() }))
       .filter((line) => line.name || line.billedHours || line.laborAmount);
-    if (!lines.some((line) => line.techId && (line.name || line.laborAmount || line.billedHours))) {
+    const techOnLine = (line: JobLine) =>
+      line.shares?.length ? line.shares.some((share) => share.techId) : Boolean(line.techId);
+    if (!lines.some((line) => techOnLine(line) && (line.name || line.laborAmount || line.billedHours))) {
       setNotice("Assign a tech on each section they completed. Sections with no tech are not paid.");
+      return;
+    }
+    if (lines.some((line) => line.shares?.some((share) => !share.techId))) {
+      setNotice("Choose a tech for each percent of a split section.");
+      return;
+    }
+    if (
+      lines.some((line) => {
+        if (!line.shares?.length) return false;
+        const total = line.shares.reduce((sum, share) => sum + share.percent, 0);
+        return Math.abs(total - 100) > 0.001;
+      })
+    ) {
+      setNotice("Split percentages on each section must total 100%.");
       return;
     }
     const duplicate = data.orders.find(
       (order) => order.id !== draft.id && order.roNumber.trim().toLowerCase() === draft.roNumber.trim().toLowerCase(),
     );
-    if (duplicate && !window.confirm(`RO ${draft.roNumber.trim()} is already on file. Save this one too?`)) return;
+    if (duplicate && acceptDuplicate !== draft.roNumber.trim().toLowerCase()) {
+      setAcceptDuplicate(draft.roNumber.trim().toLowerCase());
+      setNotice(`RO ${draft.roNumber.trim()} is already on file. Save RO again to keep this copy too.`);
+      return;
+    }
+    if (extraTrips.some((trip) => !trip.techId)) {
+      setNotice("Choose the tech for each extra trip.");
+      return;
+    }
     const override = overrideText.trim() === "" ? null : Number(overrideText);
+    const trips: OrderTrip[] | undefined = extraTrips.length
+      ? [
+          {
+            id: "primary",
+            techId: draft.travelTechId,
+            travelKind: draft.travelKind,
+            additionalMiles: Number(draft.additionalMiles) || 0,
+            tripOverride: override != null && Number.isFinite(override) ? override : null,
+          },
+          ...extraTrips.map((trip) => ({
+            id: trip.id,
+            techId: trip.techId,
+            travelKind: trip.travelKind,
+            additionalMiles: Number(trip.additionalMiles) || 0,
+            tripOverride: trip.overrideText.trim() === "" ? null : Number(trip.overrideText) || 0,
+          })),
+        ]
+      : undefined;
     saveOrder({
       ...draft,
       roNumber: draft.roNumber.trim(),
@@ -139,6 +224,7 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
       lines,
       additionalMiles: Number(draft.additionalMiles) || 0,
       tripOverride: override != null && Number.isFinite(override) ? override : null,
+      trips,
       reimbursements: draft.reimbursements
         .map((item) => ({ ...item, label: item.label.trim() }))
         .filter((item) => item.label && item.amount),
@@ -191,56 +277,93 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
           </label>
         </div>
         <h3>Job groups</h3>
-        <p className="muted">Commission uses the labor dollars on that section only, for the tech selected on the row.</p>
+        <p className="muted">
+          A split gives each tech their percent of the billed hours and labor dollars. Commission is that tech’s rate
+          on their share of the labor, and the percents must total 100%.
+        </p>
         <div className="lines">
           {draft.lines.map((line) => {
             const tech = data.techs.find((item) => item.id === line.techId);
             const rates = tech ? resolveRates(previewOrder, tech) : null;
             const commission = rates ? line.laborAmount * rates.commissionRate : 0;
+            const split = Boolean(line.shares?.length);
+            const portions = linePortions(line);
             return (
-              <div key={line.id} className="line">
+              <div key={line.id} className="section-block">
+              <div className="line">
                 <label>
                   Section
                   <input value={line.name} onChange={(event) => patchLine(line.id, { name: event.target.value })} />
                 </label>
                 <label>
                   Billed hours
-                  <input
-                    inputMode="decimal"
-                    value={String(line.billedHours)}
-                    onChange={(event) => patchLine(line.id, { billedHours: Number(event.target.value) || 0 })}
-                  />
+                  <DecimalInput value={line.billedHours} onChange={(billedHours) => patchLine(line.id, { billedHours })} />
                 </label>
                 <label>
                   Labor $
-                  <input
-                    inputMode="decimal"
-                    value={String(line.laborAmount)}
-                    onChange={(event) => patchLine(line.id, { laborAmount: Number(event.target.value) || 0 })}
-                  />
+                  <DecimalInput value={line.laborAmount} onChange={(laborAmount) => patchLine(line.id, { laborAmount })} />
                 </label>
-                <label>
-                  Earnable hours
-                  <input
-                    inputMode="decimal"
-                    value={String(line.earnableHours)}
-                    onChange={(event) => patchLine(line.id, { earnableHours: Number(event.target.value) || 0 })}
-                  />
-                </label>
-                <label>
-                  Tech
-                  <select value={line.techId} onChange={(event) => patchLine(line.id, { techId: event.target.value })}>
-                    <option value="">Unassigned</option>
-                    {data.techs.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {techDisplayName(item)}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <p className="mini">
-                  {rates ? `${percentLabel(rates.commissionRate)} → $${money(commission)}` : "No commission until a tech is chosen"}
+                {split ? (
+                  <p className="mini">Earnable hours come from each percent below.</p>
+                ) : (
+                  <label>
+                    Earnable hours
+                    <DecimalInput
+                      value={line.earnableHours}
+                      onChange={(earnableHours) => patchLine(line.id, { earnableHours })}
+                    />
+                  </label>
+                )}
+                {split ? (
+                  <p className="mini">Percents use the billed hours and labor on this row.</p>
+                ) : (
+                  <label>
+                    Tech
+                    <select value={line.techId} onChange={(event) => patchLine(line.id, { techId: event.target.value })}>
+                      <option value="">Unassigned</option>
+                      {data.techs.map((item) => (
+                        <option key={item.id} value={item.id}>
+                          {techDisplayName(item)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <p
+                  className={
+                    split && Math.abs((line.shares?.reduce((sum, share) => sum + share.percent, 0) ?? 0) - 100) > 0.001
+                      ? "error"
+                      : "mini"
+                  }
+                >
+                  {split
+                    ? `Percents total ${money(line.shares?.reduce((sum, share) => sum + share.percent, 0) ?? 0)}%${
+                        Math.abs((line.shares?.reduce((sum, share) => sum + share.percent, 0) ?? 0) - 100) > 0.001
+                          ? ". They must total 100%."
+                          : ""
+                      }`
+                    : rates
+                      ? `${percentLabel(rates.commissionRate)} → $${money(commission)}`
+                      : "No commission until a tech is chosen"}
                 </p>
+                <button
+                  type="button"
+                  className="ghost"
+                  onClick={() => {
+                    if (split) {
+                      const first = line.shares?.find((share) => share.techId);
+                      patchLine(line.id, { shares: undefined, techId: first?.techId ?? line.techId });
+                      return;
+                    }
+                    const shares: SectionShare[] = [
+                      { id: uid(), techId: line.techId, percent: 50 },
+                      { id: uid(), techId: "", percent: 50 },
+                    ];
+                    patchLine(line.id, { shares });
+                  }}
+                >
+                  {split ? "Clear split" : "Split %"}
+                </button>
                 <button
                   type="button"
                   className="ghost danger"
@@ -248,6 +371,64 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
                 >
                   Remove
                 </button>
+              </div>
+              {split
+                ? line.shares?.map((share, index) => {
+                    const portion = portions[index];
+                    const shareTech = data.techs.find((item) => item.id === share.techId);
+                    const shareRates = shareTech ? resolveRates(previewOrder, shareTech) : null;
+                    const shareCommission = shareRates && portion ? roundMoney(portion.laborAmount * shareRates.commissionRate) : 0;
+                    return (
+                      <div key={share.id} className="share">
+                        <label>
+                          Tech
+                          <select
+                            value={share.techId}
+                            onChange={(event) =>
+                              patchLine(line.id, {
+                                shares: line.shares?.map((item) =>
+                                  item.id === share.id ? { ...item, techId: event.target.value } : item,
+                                ),
+                              })
+                            }
+                          >
+                            <option value="">Choose tech</option>
+                            {data.techs.map((item) => (
+                              <option key={item.id} value={item.id}>
+                                {techDisplayName(item)}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <label>
+                          Percent
+                          <DecimalInput
+                            value={share.percent}
+                            onChange={(percent) => {
+                              const next = Math.min(100, Math.max(0, percent));
+                              const shares = line.shares ?? [];
+                              patchLine(line.id, {
+                                shares:
+                                  shares.length === 2
+                                    ? shares.map((item) =>
+                                        item.id === share.id
+                                          ? { ...item, percent: next }
+                                          : { ...item, percent: Math.round((100 - next) * 100) / 100 },
+                                      )
+                                    : shares.map((item) => (item.id === share.id ? { ...item, percent: next } : item)),
+                              });
+                            }}
+                          />
+                        </label>
+                        <p className="mini">
+                          Earnable {portion?.earnableHours.toFixed(2) ?? "0.00"} hrs · labor $
+                          {money(portion?.laborAmount ?? 0)}
+                          {shareRates ? ` · ${percentLabel(shareRates.commissionRate)} → $${money(shareCommission)}` : ""}
+                        </p>
+                      </div>
+                    );
+                  })
+                : null}
               </div>
             );
           })}
@@ -271,8 +452,8 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
           <label>
             Trip
             <select value={draft.travelKind} onChange={(event) => patch({ travelKind: event.target.value as TravelKind })}>
-              <option value="local">Local ${money(shopRatesFor(previewOrder, data.settings).localTrip)}</option>
-              <option value="extended">Extended ${money(shopRatesFor(previewOrder, data.settings).extendedTrip)}</option>
+              <option value="local">Local {tripTech ? `$${money(tripRates.localTrip)}` : ""}</option>
+              <option value="extended">Extended {tripTech ? `$${money(tripRates.extendedTrip)}` : ""}</option>
             </select>
           </label>
           <label>
@@ -293,19 +474,107 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
             />
           </label>
         </div>
+        {extraTrips.map((extra) => {
+          const extraTech = data.techs.find((tech) => tech.id === extra.techId);
+          const extraRates = tripRatesFor(previewOrder, extraTech, data.settings);
+          return (
+          <div key={extra.id} className="form-grid">
+            <label>
+              Other tech trip
+              <select
+                value={extra.techId}
+                onChange={(event) =>
+                  setExtraTrips((current) =>
+                    current.map((row) => (row.id === extra.id ? { ...row, techId: event.target.value } : row)),
+                  )
+                }
+              >
+                <option value="">Choose tech</option>
+                {data.techs.map((tech) => (
+                  <option key={tech.id} value={tech.id}>
+                    {techDisplayName(tech)}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Trip
+              <select
+                value={extra.travelKind}
+                onChange={(event) =>
+                  setExtraTrips((current) =>
+                    current.map((row) =>
+                      row.id === extra.id ? { ...row, travelKind: event.target.value as TravelKind } : row,
+                    ),
+                  )
+                }
+              >
+                <option value="local">Local {extraTech ? `$${money(extraRates.localTrip)}` : ""}</option>
+                <option value="extended">Extended {extraTech ? `$${money(extraRates.extendedTrip)}` : ""}</option>
+              </select>
+            </label>
+            <label>
+              Additional miles
+              <input
+                inputMode="decimal"
+                value={extra.additionalMiles}
+                onChange={(event) =>
+                  setExtraTrips((current) =>
+                    current.map((row) => (row.id === extra.id ? { ...row, additionalMiles: event.target.value } : row)),
+                  )
+                }
+              />
+            </label>
+            <label>
+              Trip override
+              <input
+                inputMode="decimal"
+                placeholder="Leave blank to calculate"
+                value={extra.overrideText}
+                onChange={(event) =>
+                  setExtraTrips((current) =>
+                    current.map((row) => (row.id === extra.id ? { ...row, overrideText: event.target.value } : row)),
+                  )
+                }
+              />
+            </label>
+            <button
+              type="button"
+              className="ghost danger"
+              onClick={() => setExtraTrips((current) => current.filter((row) => row.id !== extra.id))}
+            >
+              Remove trip
+            </button>
+          </div>
+          );
+        })}
+        <button
+          type="button"
+          className="ghost"
+          onClick={() =>
+            setExtraTrips((current) => [
+              ...current,
+              { id: uid(), techId: "", travelKind: "local", additionalMiles: "0", overrideText: "" },
+            ])
+          }
+        >
+          Add trip for another tech
+        </button>
         <p className="note">
-          {overrideText.trim()
-            ? `Using override $${money(Number(overrideText) || 0)} instead of the shop trip formula.`
-            : `Trip preview $${money(
-                trip ||
-                  (previewOrder.travelKind === "extended"
-                    ? shopRatesFor(previewOrder, data.settings).extendedTrip
-                    : shopRatesFor(previewOrder, data.settings).localTrip) +
-                  previewOrder.additionalMiles * shopRatesFor(previewOrder, data.settings).mileageRate,
-              )}. Extra miles start at 0.`}
-          {draft.appliedShop
-            ? " This RO keeps the shop and tech rates from when it was added."
-            : " Saving locks the current shop and tech rates onto this RO."}
+          {extraTrips.length
+            ? "Each named tech gets their own trip. Assign every tech to the sections they completed, then add a trip for each one who should be paid for travel."
+            : overrideText.trim()
+              ? `Using override $${money(Number(overrideText) || 0)} instead of this tech’s trip rate.`
+              : tripTech
+                ? `Trip preview $${money(
+                    trip ||
+                      (previewOrder.travelKind === "extended" ? tripRates.extendedTrip : tripRates.localTrip) +
+                        previewOrder.additionalMiles * tripRates.mileageRate,
+                  )} for ${techDisplayName(tripTech)}. Extra miles use $${money(tripRates.mileageRate)} per mile.`
+                : "Choose the tech on the sections, or the tech who gets trip pay, to see their local and extended rates."}
+          {draft.rateSnapshot.length
+            ? " This RO keeps the tech rates from when it was added."
+            : " Saving locks each tech’s current rates onto this RO."}
         </p>
         <h3>Reimbursements</h3>
         {draft.reimbursements.map((item) => (
@@ -408,9 +677,10 @@ export function OrderScreen({ orderId, onClose }: { orderId?: string; onClose: (
             <pre className="source">{draft.sourceText}</pre>
           </details>
         ) : null}
+        {notice ? <p className="error">{notice}</p> : null}
         <div className="row-actions">
           <button type="button" className="primary" onClick={save}>
-            Save RO
+            {acceptDuplicate && acceptDuplicate === draft.roNumber.trim().toLowerCase() ? "Save this RO too" : "Save RO"}
           </button>
           {existing ? (
             <button

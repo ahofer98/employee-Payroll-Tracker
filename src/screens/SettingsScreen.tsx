@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ChangeList } from "../components/ChangeList";
-import { money } from "../money";
 import { useStore } from "../store";
 import type { PayrollData, Settings } from "../types";
 
@@ -43,7 +42,7 @@ export function SettingsScreen() {
       <div className="page-head">
         <div>
           <h1>Shop settings</h1>
-          <p>Saving writes a change log. Repair orders already on file keep their rates. Only ROs added after this save use the new amounts.</p>
+          <p>The shop name prints on the stub. Trip pay, mileage, and commission live on each technician.</p>
         </div>
       </div>
       <form
@@ -59,47 +58,27 @@ export function SettingsScreen() {
             Shop name on the stub
             <input value={form.shopName} onChange={(event) => update({ shopName: event.target.value })} />
           </label>
-          <label>
-            Local trip pay
-            <input
-              inputMode="decimal"
-              value={String(form.localTrip)}
-              onChange={(event) => update({ localTrip: Number(event.target.value) || 0 })}
-            />
-          </label>
-          <label>
-            Extended trip pay
-            <input
-              inputMode="decimal"
-              value={String(form.extendedTrip)}
-              onChange={(event) => update({ extendedTrip: Number(event.target.value) || 0 })}
-            />
-          </label>
-          <label>
-            Mileage rate
-            <input
-              inputMode="decimal"
-              value={String(form.mileageRate)}
-              onChange={(event) => update({ mileageRate: Number(event.target.value) || 0 })}
-            />
-          </label>
         </div>
         <div className="formula">
           <p>
             <strong>Flat rate</strong> is earnable hours times that tech’s hourly rate.
           </p>
           <p>
-            <strong>Commission</strong> is that tech’s percent of the labor dollars on only the sections assigned to them.
+            <strong>Commission</strong> is that tech’s percent of the labor dollars allocated to them. On a split, that
+            is their percent of their share of the section. A tech on the whole section is paid on all of its labor.
           </p>
           <p>
-            <strong>Trip</strong> is local (${money(form.localTrip)}) or extended (${money(form.extendedTrip)}) plus extra
-            miles times ${money(form.mileageRate)}. Extra miles start at 0. A trip override replaces that math when a ticket
-            does not fit it.
+            <strong>Trip</strong> is that tech’s local or extended service call, plus extra miles times that tech’s mileage
+            rate. Extra miles start at 0. A trip override replaces that math when a ticket does not fit it.
           </p>
           <p>
             <strong>Misc</strong> is reimbursements, such as a parts pickup, and is not part of the trip.
           </p>
-          <p>Weeks run Monday through Sunday. A rate change here does not recalculate an RO that is already saved.</p>
+          <p>
+            Full-time techs are paid for the week together. Part-time techs are paid by the day. An advance on weekly pay
+            is deducted from the week check. An advance on daily pay is deducted from that day’s check.
+          </p>
+          <p>Weeks run Monday through Sunday. A rate change does not recalculate an RO that is already saved.</p>
         </div>
         <div className="row-actions">
           <button type="submit" className="primary">
@@ -122,7 +101,7 @@ export function SettingsScreen() {
           </label>
         </div>
         {message ? <p className="note">{message}</p> : null}
-        <p className="muted">Payroll is also written to data/payroll.json in this project. Export a backup before moving computers.</p>
+        <p className="muted">Payroll is saved on this computer. Export a backup before moving computers.</p>
         <h3>Change log</h3>
         <ChangeList entries={data.changelog ?? []} />
       </form>

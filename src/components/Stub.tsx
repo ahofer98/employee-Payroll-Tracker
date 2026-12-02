@@ -83,6 +83,12 @@ export function StubSheet({ stub }: { stub: StubModel }) {
           <dt>Remaining</dt>
           <dd>${money(stub.remaining)}</dd>
         </div>
+        {stub.openAdvance > 0 ? (
+          <div>
+            <dt>Check after advances</dt>
+            <dd>${money(stub.checkDue)}</dd>
+          </div>
+        ) : null}
         {stub.overpaid > 0 ? (
           <div>
             <dt>Overpaid</dt>

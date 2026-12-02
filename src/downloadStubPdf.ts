@@ -144,6 +144,7 @@ export function stubPdfBytes(stub: StubModel): Uint8Array {
     ["Already paid", `$${money(stub.paid)}`],
     ["Remaining", `$${money(stub.remaining)}`],
   ];
+  if (stub.openAdvance > 0) totals.push(["Check after advances", `$${money(stub.checkDue)}`]);
   if (stub.overpaid > 0) totals.push(["Overpaid", `$${money(stub.overpaid)}`]);
   for (const [label, value] of totals) {
     page.columns(

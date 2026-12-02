@@ -9,10 +9,20 @@ export type Tech = {
   address: string;
   hourlyRate: number;
   commissionRate: number;
+  localTrip: number;
+  extendedTrip: number;
+  mileageRate: number;
+  paySchedule: "weekly" | "daily";
   payMethod: PayMethod;
   initials: string;
   active: boolean;
   startedOn: string;
+};
+
+export type SectionShare = {
+  id: string;
+  techId: string;
+  percent: number;
 };
 
 export type JobLine = {
@@ -22,6 +32,7 @@ export type JobLine = {
   laborAmount: number;
   earnableHours: number;
   techId: string;
+  shares?: SectionShare[];
 };
 
 export type Reimbursement = {
@@ -33,10 +44,30 @@ export type Reimbursement = {
 
 export type TravelKind = "local" | "extended";
 
+export type OrderTrip = {
+  id: string;
+  techId: string;
+  travelKind: TravelKind;
+  additionalMiles: number;
+  tripOverride: number | null;
+};
+
 export type RateSnapshot = {
   techId: string;
   hourlyRate: number;
   commissionRate: number;
+  localTrip?: number;
+  extendedTrip?: number;
+  mileageRate?: number;
+  paySchedule?: "weekly" | "daily";
+};
+
+export type TrackingMove = {
+  id: string;
+  techId: string;
+  orderId: string;
+  mode: "weekly";
+  weekOf: string;
 };
 
 export type ShopRates = {
@@ -65,6 +96,7 @@ export type RepairOrder = {
   additionalMiles: number;
   tripOverride: number | null;
   travelTechId: string;
+  trips?: OrderTrip[];
   reimbursements: Reimbursement[];
   rateSnapshot: RateSnapshot[];
   appliedShop: ShopRates | null;
@@ -85,6 +117,7 @@ export type Payout = {
   paidOn: string;
   kind: PayoutKind;
   weekOf?: string;
+  dayOf?: string;
   includedInSettlement?: boolean;
 };
 
@@ -101,6 +134,7 @@ export type PayrollData = {
   techs: Tech[];
   orders: RepairOrder[];
   payouts: Payout[];
+  tracking: TrackingMove[];
   changelog: ChangeLogEntry[];
 };
 

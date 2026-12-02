@@ -1,11 +1,12 @@
-import { useMemo, useState } from "react";
-import { buildStub, makeInitials, techDisplayName } from "../calc";
+import { useMemo, useRef, useState } from "react";
+import { buildStub, makeInitials, openDailyOrders, scheduleLabel, techDisplayName } from "../calc";
 import { ChangeList } from "../components/ChangeList";
-import { addDays, startOfWeek, todayIso, weekLabel } from "../dates";
+import { DecimalInput } from "../components/DecimalInput";
+import { addDays, shortDate, startOfWeek, todayIso, weekLabel } from "../dates";
 import { uid } from "../id";
 import { money, roundHours, sumMoney } from "../money";
 import { useStore } from "../store";
-import { PAY_METHODS, type PayMethod, type Tech } from "../types";
+import { PAY_METHODS, type PayMethod, type RepairOrder, type Tech } from "../types";
 
 function blankTech(): Tech {
   const today = todayIso();
@@ -18,6 +19,10 @@ function blankTech(): Tech {
     address: "",
     hourlyRate: 25,
     commissionRate: 0.05,
+    localTrip: 15,
+    extendedTrip: 35,
+    mileageRate: 0.7,
+    paySchedule: "weekly",
     payMethod: "zelle",
     initials: "",
     active: true,
@@ -26,12 +31,18 @@ function blankTech(): Tech {
 }
 
 export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void }) {
-  const { data, saveTech, removeTech } = useStore();
+  const { data, saveTech, removeTech, addTracking } = useStore();
   const [editing, setEditing] = useState<Tech | null>(null);
   const [autoInitials, setAutoInitials] = useState(true);
   const [error, setError] = useState("");
+  const [movePrompt, setMovePrompt] = useState<{ tech: Tech; orders: { order: RepairOrder; remaining: number }[] } | null>(
+    null,
+  );
+  const [picked, setPicked] = useState<string[]>([]);
+  const formGeneration = useRef(0);
 
   function open(tech: Tech | null) {
+    formGeneration.current += 1;
     if (!tech) {
       setEditing(blankTech());
       setAutoInitials(true);
@@ -43,8 +54,9 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
   }
 
   function update(patch: Partial<Tech>) {
+    const generation = formGeneration.current;
     setEditing((current) => {
-      if (!current) return current;
+      if (!current || generation !== formGeneration.current) return current;
       const next = { ...current, ...patch };
       if (autoInitials && (patch.firstName != null || patch.lastName != null)) {
         next.initials = makeInitials(next.firstName, next.lastName);
@@ -53,22 +65,37 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
     });
   }
 
+  function commit(tech: Tech) {
+    saveTech({
+      ...tech,
+      firstName: tech.firstName.trim(),
+      lastName: tech.lastName.trim(),
+      initials: (tech.initials || makeInitials(tech.firstName, tech.lastName)).toUpperCase(),
+      phone: tech.phone.trim(),
+      email: tech.email.trim(),
+      address: tech.address.trim(),
+    });
+    setEditing(null);
+    setMovePrompt(null);
+  }
+
   function save() {
     if (!editing) return;
     if (!editing.firstName.trim() || !editing.lastName.trim()) {
       setError("First and last name are required.");
       return;
     }
-    saveTech({
-      ...editing,
-      firstName: editing.firstName.trim(),
-      lastName: editing.lastName.trim(),
-      initials: (editing.initials || makeInitials(editing.firstName, editing.lastName)).toUpperCase(),
-      phone: editing.phone.trim(),
-      email: editing.email.trim(),
-      address: editing.address.trim(),
-    });
-    setEditing(null);
+    const previous = data.techs.find((tech) => tech.id === editing.id);
+    const toWeekly = previous?.paySchedule === "daily" && editing.paySchedule === "weekly";
+    if (toWeekly) {
+      const orders = openDailyOrders(data, { ...previous, ...editing, paySchedule: "daily" });
+      if (orders.length) {
+        setPicked(orders.map((row) => row.order.id));
+        setMovePrompt({ tech: editing, orders });
+        return;
+      }
+    }
+    commit(editing);
   }
 
   const history = useMemo(() => {
@@ -90,7 +117,11 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
       <div className="page-head">
         <div>
           <h1>Technicians</h1>
-          <p>Pay rate and commission apply to repair orders added after you save. Orders already on file keep the rate they were created with.</p>
+          <p>
+            Rates apply to repair orders added after you save. A pay-schedule change is logged and does not rewrite weeks
+            or days already tracked. Orders already on file keep the rates and the weekly or daily tracking they were
+            saved with.
+          </p>
         </div>
         <button type="button" className="primary" onClick={() => open(null)}>
           New tech
@@ -110,7 +141,7 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
                   </strong>
                   <small>
                     ${money(tech.hourlyRate)} / hr · {(tech.commissionRate * 100).toFixed(1).replace(/\.0$/, "")}% ·{" "}
-                    {tech.active ? "Active" : "Inactive"}
+                    {scheduleLabel(tech.paySchedule)} · {tech.active ? "Active" : "Inactive"}
                   </small>
                 </button>
               </li>
@@ -118,6 +149,7 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
         </ul>
         {editing ? (
           <form
+            key={editing.id}
             className="card form"
             onSubmit={(event) => {
               event.preventDefault();
@@ -161,19 +193,36 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
               </label>
               <label>
                 Pay per billable hour
-                <input
-                  inputMode="decimal"
-                  value={String(editing.hourlyRate)}
-                  onChange={(event) => update({ hourlyRate: Number(event.target.value) || 0 })}
-                />
+                <DecimalInput value={editing.hourlyRate} onChange={(hourlyRate) => update({ hourlyRate })} />
               </label>
               <label>
                 Commission %
-                <input
-                  inputMode="decimal"
-                  value={String(Math.round(editing.commissionRate * 1000) / 10)}
-                  onChange={(event) => update({ commissionRate: (Number(event.target.value) || 0) / 100 })}
+                <DecimalInput
+                  value={Math.round(editing.commissionRate * 1000) / 10}
+                  onChange={(percent) => update({ commissionRate: percent / 100 })}
                 />
+              </label>
+              <label>
+                Local service call
+                <DecimalInput value={editing.localTrip} onChange={(localTrip) => update({ localTrip })} />
+              </label>
+              <label>
+                Extended service call
+                <DecimalInput value={editing.extendedTrip} onChange={(extendedTrip) => update({ extendedTrip })} />
+              </label>
+              <label>
+                Mileage rate
+                <DecimalInput value={editing.mileageRate} onChange={(mileageRate) => update({ mileageRate })} />
+              </label>
+              <label>
+                Pay schedule
+                <select
+                  value={editing.paySchedule}
+                  onChange={(event) => update({ paySchedule: event.target.value as Tech["paySchedule"] })}
+                >
+                  <option value="weekly">Full time — weekly pay</option>
+                  <option value="daily">Part time — daily pay</option>
+                </select>
               </label>
               <label>
                 Usual pay method
@@ -264,6 +313,73 @@ export function TechsScreen({ onOpenWeek }: { onOpenWeek: (iso: string) => void 
           </div>
         )}
       </div>
+      {movePrompt ? (
+        <div className="modal-back" role="presentation">
+          <div className="modal" role="dialog" aria-labelledby="move-title">
+            <header className="modal-head">
+              <h2 id="move-title">Add open daily repair orders to this week</h2>
+            </header>
+            <p className="note">
+              {movePrompt.tech.firstName} is moving to full-time weekly pay. These daily repair orders are still unpaid.
+              Check the ones to add to weekly pay for {weekLabel(startOfWeek(todayIso()))}. Leave a box empty and that
+              ticket stays on daily pay until it is paid.
+            </p>
+            <ul className="pay-list">
+              {movePrompt.orders.map(({ order, remaining }) => (
+                <li key={order.id}>
+                  <label className="check">
+                    <input
+                      type="checkbox"
+                      checked={picked.includes(order.id)}
+                      onChange={(event) =>
+                        setPicked((current) =>
+                          event.target.checked ? [...current, order.id] : current.filter((id) => id !== order.id),
+                        )
+                      }
+                    />
+                    <span>
+                      <strong>#{order.roNumber}</strong> {order.customerName}{" "}
+                      {order.completedOn ? shortDate(order.completedOn) : "No date"}
+                      <small>Left ${money(remaining)}</small>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+            <footer className="modal-foot">
+              <button
+                type="button"
+                className="ghost"
+                onClick={() => {
+                  commit(movePrompt.tech);
+                }}
+              >
+                Keep them on daily pay
+              </button>
+              <button
+                type="button"
+                className="primary"
+                onClick={() => {
+                  const weekOf = startOfWeek(todayIso());
+                  if (picked.length) {
+                    addTracking(
+                      picked.map((orderId) => ({
+                        techId: movePrompt.tech.id,
+                        orderId,
+                        mode: "weekly" as const,
+                        weekOf,
+                      })),
+                    );
+                  }
+                  commit(movePrompt.tech);
+                }}
+              >
+                Add selected to this week
+              </button>
+            </footer>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

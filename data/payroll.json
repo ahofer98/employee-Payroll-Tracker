@@ -1,8 +1,8 @@
 {
   "settings": {
     "shopName": "Hofer's Mobile Mechanics LLC",
-    "localTrip": 15,
-    "extendedTrip": 35,
+    "localTrip": 35,
+    "extendedTrip": 50,
     "mileageRate": 0.7,
     "weekStartsOn": 1
   },
@@ -19,7 +19,29 @@
       "payMethod": "zelle",
       "initials": "LG",
       "active": true,
-      "startedOn": "2026-10-01"
+      "startedOn": "2026-10-01",
+      "localTrip": 15,
+      "extendedTrip": 35,
+      "mileageRate": 0.7,
+      "paySchedule": "weekly"
+    },
+    {
+      "id": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+      "firstName": "Brandon",
+      "lastName": "Hairrel",
+      "phone": "(830) 822-5585",
+      "email": "",
+      "address": "2706 State Highway 361, Ingleside, TX 78362",
+      "hourlyRate": 30,
+      "commissionRate": 0.05,
+      "payMethod": "zelle",
+      "initials": "BH",
+      "active": true,
+      "startedOn": "2026-12-01",
+      "localTrip": 35,
+      "extendedTrip": 50,
+      "mileageRate": 0.7,
+      "paySchedule": "daily"
     }
   ],
   "orders": [
@@ -994,6 +1016,134 @@
       "sourceText": "",
       "historicalTotal": 89.9,
       "historyWeek": "2026-11-23"
+    },
+    {
+      "id": "7910f32d-24aa-4d39-bc1d-01dfc3dbf12e",
+      "roNumber": "807",
+      "completedOn": "2026-12-01",
+      "customerName": "Luis Picanes",
+      "vehicle": "2016 Ram 1500",
+      "lines": [
+        {
+          "id": "60c3c664-07e2-48fe-b4dc-5b40eed84bca",
+          "name": "Check-In Inspection",
+          "billedHours": 0.6,
+          "laborAmount": 0,
+          "earnableHours": 0.6,
+          "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1"
+        },
+        {
+          "id": "10ccc679-97e9-4b47-b91e-62dc86df7865",
+          "name": "PMI-Preventative Maintenance Inspection",
+          "billedHours": 1,
+          "laborAmount": 125,
+          "earnableHours": 1,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "shares": [
+            {
+              "id": "f3b39a8a-c20d-4f25-abd0-b3fe85ade014",
+              "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+              "percent": 60
+            },
+            {
+              "id": "37d084fe-d253-40cb-a38d-e68546b788ad",
+              "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+              "percent": 40
+            }
+          ]
+        },
+        {
+          "id": "e5855d50-9d4a-4d33-9014-76e172fa6f49",
+          "name": "Spark Plug:Remove & Replace - Ignition System -",
+          "billedHours": 2.3,
+          "laborAmount": 287.5,
+          "earnableHours": 2.3,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "shares": [
+            {
+              "id": "35a1e123-574c-4337-9f76-fd3b94b6842d",
+              "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+              "percent": 62.5
+            },
+            {
+              "id": "7838f8e9-3463-4f1c-886c-ee417337085e",
+              "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+              "percent": 37.5
+            }
+          ]
+        },
+        {
+          "id": "63965043-3a0a-49c1-a720-7cdec744b571",
+          "name": "Door Lock Actuator Replacement Passenger Rear Door",
+          "billedHours": 1.3,
+          "laborAmount": 162.5,
+          "earnableHours": 1.3,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "07a2248d-ce0d-4193-b147-52e6a5567cdb",
+          "name": "Driver-side restoration",
+          "billedHours": 0.75,
+          "laborAmount": 93.75,
+          "earnableHours": 0.75,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        },
+        {
+          "id": "7a460240-fec4-43fd-9c52-90dd854f8d98",
+          "name": "Passenger-side restoration",
+          "billedHours": 0.75,
+          "laborAmount": 93.75,
+          "earnableHours": 0.75,
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049"
+        }
+      ],
+      "travelKind": "local",
+      "additionalMiles": 0,
+      "tripOverride": null,
+      "travelTechId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+      "reimbursements": [],
+      "rateSnapshot": [
+        {
+          "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+          "hourlyRate": 30,
+          "commissionRate": 0.05,
+          "localTrip": 35,
+          "extendedTrip": 50,
+          "mileageRate": 0.7,
+          "paySchedule": "daily"
+        },
+        {
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "hourlyRate": 25,
+          "commissionRate": 0.05,
+          "localTrip": 15,
+          "extendedTrip": 35,
+          "mileageRate": 0.7,
+          "paySchedule": "weekly"
+        }
+      ],
+      "appliedShop": {
+        "localTrip": 35,
+        "extendedTrip": 50,
+        "mileageRate": 0.7
+      },
+      "sourceText": "Repair Order #807\nHofer's Mobile Mechanics LLC\nService Writer: Aaron Hofer\n2050 Admiral Ln\nTechnician: Aaron Hofer\nAransas Pass, TX 78336-3066\nCreated: 11/25/26 09:20 AM\nPh: (361) 717-4703\nUpdated: 12/01/26 03:05 PM\nhofersmobilemechanics@outlook.com\nwww.hofersmobilemechanics.com\nLuis Picanes  (Authorizer)  2016 Ram 1500\n1606 Denver St  V8-5.7L OHV 16v MFI VIN T EZH 395hp GAS\nPortland, TX 78374  VIN: 3C6RR7LT6GG189388\nMileage:  In 201,436 | Out 201,436\nM: (832) 273-3579\nluispicanes@outlook.com\nVeteran-Owned Mobile Diagnostic & Repair — Serving Aransas Pass, Ingleside, Portland, Rockport, Corpus Christi & Surrounding\nAreas\nITEM  DESCRIPTION  LABOR  QTY/HRS  PRICE/RATE  TOTAL\nCheck-In Inspection  75.00\nFlat Fee  MOBILE SERVICE CALL FEE  75.00  75.00\nLabor  Check-In Inspection  Custom Labor  0.60  0.00  0.00\nRate\nNote  Work Performed:\nCHECK-IN INSPECTION – REQUIRED\nTechnician must complete the following before beginning service:\n• Complete Digital Check-In Inspection on the Work Order.\n• Record a minimum 30-second full vehicle walkaround video. Vehicle must remain fully visible and video must be\nclear, steady, and in focus. No blurry, obstructed, or incomplete videos.\n• Take 4 clear exterior photos showing all four sides of the vehicle: Front, Rear, Driver Side, and Passenger Side.\n• Upload the walkaround video and all 4 required photos directly to the Work Order.\nDocument any visible pre-existing damage, body damage, missing components, warning indicators, or other notable\nvehicle conditions during check-in.\nCHECK-IN IS NOT COMPLETE UNTIL ALL REQUIRED DIGITAL INSPECTION ITEMS, PHOTOS, AND VIDEO\nARE ATTACHED TO THE WORK ORDER.\nTune Up and PMI  708.66\nLabor  PMI-Preventative Maintenance Inspection  Gas Shop Rate  1.00  125.00  125.00\nLabor  Spark Plug:Remove & Replace - Ignition System -  Gas Shop Rate  2.30  125.00  287.50\nIgnition System\nNote  Custom Note:\nIncludes: R&I Ignition Coil.\nPart  SPARK PLUG - Spark Plug  16  18.51  296.16\nDoor Lock Actuator Replacement Passenger Rear Door  300.31\nLabor  Power Door Lock Actuator:Remove & Replace -  Gas Shop Rate  1.30  125.00  162.50\nRear Door - Lock Actuator, R&R - Rear Door\nPart  DOOR LCK ACT - Door Lock Actuator Motor  1  137.81  137.81\nTaxExemp  : 312000615270  TX LLC : 806075349  Page 1 of 3\nRepair Order #807\nHofer's Mobile Mechanics LLC\nService Writer: Aaron Hofer\n2050 Admiral Ln\nTechnician: Aaron Hofer\nAransas Pass, TX 78336-3066\nCreated: 11/25/26 09:20 AM\nPh: (361) 717-4703\nUpdated: 12/01/26 03:05 PM\nhofersmobilemechanics@outlook.com\nwww.hofersmobilemechanics.com\nHEADLIGHT RESTORATION SERVICE  250.50\nLabor  Driver-side restoration  Gas Shop Rate  0.75  125.00  93.75\nLabor  Passenger-side restoration  Gas Shop Rate  0.75  125.00  93.75\nPart  Restoration Kit  1  63.00  63.00\nRadiator Cap Replacement  37.26\nPart  Radiator Cap  1  37.26  37.26\nDiscount  Customer Loyalty Discount  -25.00  -25.00\nTaxExemp  : 312000615270  TX LLC : 806075349  Page 2 of 3\nRepair Order #807\nHofer's Mobile Mechanics LLC\nService Writer: Aaron Hofer\n2050 Admiral Ln\nTechnician: Aaron Hofer\nAransas Pass, TX 78336-3066\nCreated: 11/25/26 09:20 AM\nPh: (361) 717-4703\nUpdated: 12/01/26 03:05 PM\nhofersmobilemechanics@outlook.com\nwww.hofersmobilemechanics.com\nAll work performed only with customer authorization. Diagnostic time, service call fees, teardown,\ntesting, and non reusable parts are always billable. Parts are covered solely by the manufacturer; no\nwarranty on customer supplied parts. Hofer’s Mobile Mechanics provides a 12 month/12,000 mile\nworkmanship warranty on qualifying repairs. Warranty is void if repairs are altered, declined, or\nanother shop works on the same system before inspection. Not responsible for pre existing\nconditions, hidden defects, or failures unrelated to authorized work. All services follow Texas\nOccupations Code, DTPA, and environmental regulations. See Customer Welcome Packet for full\ndisclosures and warranty terms.\nAll estimate and invoice totals reflect the cash price. Card transactions may display a non\ncash adjustment at the terminal\nSave Replacement parts for inspection or concern:  Yes  No\nWARRANTY: 12 month/12,000 mile workmanship warranty on qualifying repairs. Warranty covers labor related defects only; parts are\ncovered solely by the manufacturer. Diagnostics, service call fees, teardown, and testing are always billable and are not warranty\nitems. No warranty on customer supplied parts or temporary/emergency repairs. Warranty is void if repairs are altered, declined, or\nanother shop works on the same system before inspection. Not responsible for pre existing conditions or failures unrelated to\nauthorized work. See Customer Welcome Packet for full disclosures, exclusions, and Texas compliance terms.\nAuthorizer  Date  Authorization Method  Shop Representative  Add. Amount  Total\n11/28/26 (09:03PM)  Online  Aaron Hofer  (Original Estimate)  $1406.66\nLuis Picanes\nNote: Approved - ONLINE (832) 273-3579\n12/1/26 (12:49PM)  Online  Aaron Hofer  $0.00  $1448.11\nLuis Picanes\nNote: Approved - ONLINE (832) 273-3579\nDeposits:\nParts:  $534.23\nDate  Method  Reference #  Amount Paid\nLabor:  $762.50\n12/1/26 (01:00PM)  Debit Card - Mastercard - Deposit  $877.11\nFlat Fees:  $75.00\n11/28/26 (09:03PM)  Debit Card - Mastercard - Deposit  $571.00\nShop Supplies:  $38.13\nTotal Deposits  $1448.11\nHazMat:  $16.03\nSubtotal:  $1400.89\nTotal Tax:  $47.22\nIntended Method of Payment:  Cash  Check  Credit Card  Debit  Other\nRevised Total:  $1448.11\nDeposits  -$1448.11\nBalance:  $-0.00\nX  Date 12-01-2026\nCustomer Signature\nTaxExemp  : 312000615270  TX LLC : 806075349  Page 3 of 3",
+      "trips": [
+        {
+          "id": "primary",
+          "techId": "7c0111a4-8e0e-4aa6-bda5-7b7f5c5ee049",
+          "travelKind": "local",
+          "additionalMiles": 0,
+          "tripOverride": null
+        },
+        {
+          "id": "740eb963-7887-4fce-9602-b3c92ca1e999",
+          "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+          "travelKind": "local",
+          "additionalMiles": 0,
+          "tripOverride": null
+        }
+      ]
     }
   ],
   "payouts": [
@@ -1258,7 +1408,65 @@
       "kind": "advance",
       "weekOf": "2026-11-23",
       "includedInSettlement": true
+    },
+    {
+      "id": "54e41e90-b989-477c-85c2-f1540a9a6e4f",
+      "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+      "orderId": "7910f32d-24aa-4d39-bc1d-01dfc3dbf12e",
+      "amount": 98.69,
+      "method": "zelle",
+      "confirmation": "6719843871",
+      "paidOn": "2026-12-01",
+      "kind": "daily"
     }
   ],
-  "changelog": []
+  "tracking": [],
+  "changelog": [
+    {
+      "area": "tech",
+      "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+      "subject": "Brandon Hairrel",
+      "changes": [
+        {
+          "field": "Pay per billable hour",
+          "from": "$35.00",
+          "to": "$30.00"
+        }
+      ],
+      "id": "219acf7e-bd6b-4ba3-868c-88026f758739",
+      "at": "2026-12-02T05:26:27.790Z"
+    },
+    {
+      "area": "tech",
+      "techId": "cb0aa954-fa12-4697-8cb1-964b951268e1",
+      "subject": "Brandon Hairrel",
+      "changes": [
+        {
+          "field": "Pay schedule",
+          "from": "Full time (weekly)",
+          "to": "Part time (daily)"
+        }
+      ],
+      "id": "bfb44f50-ff8f-498d-b55c-c01344911354",
+      "at": "2026-12-02T05:21:30.336Z"
+    },
+    {
+      "area": "shop",
+      "subject": "Hofer's Mobile Mechanics LLC",
+      "changes": [
+        {
+          "field": "Local trip",
+          "from": "$15.00",
+          "to": "$35.00"
+        },
+        {
+          "field": "Extended trip",
+          "from": "$35.00",
+          "to": "$50.00"
+        }
+      ],
+      "id": "ceea803b-2f15-4b0c-ac43-caab043b97bd",
+      "at": "2026-12-02T04:52:25.503Z"
+    }
+  ]
 }

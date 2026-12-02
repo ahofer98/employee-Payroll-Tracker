@@ -1,15 +1,16 @@
 import { useState } from "react";
 import { PayoutDialog } from "./components/PayoutDialog";
 import { StubSheet } from "./components/Stub";
-import { buildStub, stubPdfName } from "./calc";
+import { buildStub, paidAmount, payForTech, remainingAmount, stubPdfName, trackAdvances } from "./calc";
 import { downloadStubPdf } from "./downloadStubPdf";
 import { todayIso } from "./dates";
 import { uid } from "./id";
+import { sumMoney } from "./money";
 import { CalendarScreen } from "./screens/CalendarScreen";
 import { OrderScreen } from "./screens/OrderScreen";
 import { SettingsScreen } from "./screens/SettingsScreen";
 import { TechsScreen } from "./screens/TechsScreen";
-import { WeekScreen } from "./screens/WeekScreen";
+import { WeekScreen, type PayoutRequest } from "./screens/WeekScreen";
 import { useStore } from "./store";
 import type { PayMethod, Payout, PayoutKind } from "./types";
 
@@ -20,15 +21,8 @@ type Route =
   | { name: "techs" }
   | { name: "settings" };
 
-type PayoutRequest = {
-  techId: string;
-  weekStart: string;
-  kind: "daily" | "week" | "advance";
-  orderId?: string;
-};
-
 export function App() {
-  const { ready, saveError, data, addPayouts } = useStore();
+  const { ready, saveError, data, addPayouts, consumeAdvances } = useStore();
   const [route, setRoute] = useState<Route>({ name: "week", anchor: todayIso() });
   const [stubTech, setStubTech] = useState<{ techId: string; weekStart: string } | null>(null);
   const [payout, setPayout] = useState<PayoutRequest | null>(null);
@@ -39,15 +33,36 @@ export function App() {
 
   const stub = stubTech && stubTechRecord ? buildStub(data, stubTechRecord, stubTech.weekStart) : null;
   const payoutTech = payout ? data.techs.find((tech) => tech.id === payout.techId) : undefined;
-  const payoutStub = payoutTech && payout ? buildStub(data, payoutTech, payout.weekStart) : null;
 
   function record(result: {
     paidOn: string;
     method: PayMethod;
     confirmation: string;
     entries: { orderId: string; amount: number; kind: PayoutKind }[];
+    deduct: number;
   }) {
-    if (!payoutTech) return;
+    if (!payoutTech || !payout) return;
+    if (payout.kind === "advance") {
+      const amount = result.entries[0]?.amount ?? 0;
+      if (amount <= 0) return;
+      addPayouts([
+        {
+          id: uid(),
+          techId: payoutTech.id,
+          orderId: "",
+          amount,
+          method: result.method,
+          confirmation: result.confirmation,
+          paidOn: result.paidOn,
+          kind: "advance",
+          weekOf: payout.weekStart,
+          dayOf: payout.day,
+          includedInSettlement: false,
+        },
+      ]);
+      setPayout(null);
+      return;
+    }
     const payouts: Payout[] = result.entries.map((entry) => ({
       id: uid(),
       techId: payoutTech.id,
@@ -59,6 +74,9 @@ export function App() {
       kind: entry.kind,
     }));
     addPayouts(payouts);
+    if (result.deduct > 0) {
+      consumeAdvances(payoutTech.id, payout.weekStart, payout.kind === "daily" ? payout.day : undefined, result.deduct);
+    }
     setPayout(null);
   }
 
@@ -96,7 +114,7 @@ export function App() {
             onAnchor={(iso) => setRoute({ name: "week", anchor: iso })}
             onOpenOrder={(id) => setRoute({ name: "order", id })}
             onOpenStub={(techId, weekStart) => setStubTech({ techId, weekStart })}
-            onOpenPayout={(techId, weekStart, kind, orderId) => setPayout({ techId, weekStart, kind, orderId })}
+            onOpenPayout={(request) => setPayout(request)}
           />
         ) : null}
         {route.name === "calendar" ? (
@@ -129,17 +147,31 @@ export function App() {
           </div>
         </div>
       ) : null}
-      {payout && payoutTech && payoutStub ? (
+      {payout && payoutTech ? (
         <PayoutDialog
           tech={payoutTech}
           kind={payout.kind}
+          day={payout.day}
           preselectId={payout.orderId}
-          rows={payoutStub.rows.map((row) => ({
-            orderId: row.orderId,
-            roNumber: row.roNumber,
-            customerName: row.customerName,
-            remaining: row.remaining,
-          }))}
+          deduction={sumMoney(
+            trackAdvances(data.payouts, payoutTech.id, payout.weekStart, payout.kind === "daily" ? payout.day : undefined)
+              .filter((row) => !row.includedInSettlement)
+              .map((row) => row.amount),
+          )}
+          rows={payout.orderIds.flatMap((orderId) => {
+            const order = data.orders.find((item) => item.id === orderId);
+            if (!order) return [];
+            const pay = payForTech(order, payoutTech, data);
+            if (!pay) return [];
+            return [
+              {
+                orderId: order.id,
+                roNumber: order.roNumber,
+                customerName: order.customerName,
+                remaining: remainingAmount(pay.total, paidAmount(data.payouts, payoutTech.id, order.id)),
+              },
+            ];
+          })}
           onClose={() => setPayout(null)}
           onConfirm={record}
         />

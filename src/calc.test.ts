@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildStub, payForTech, stubPdfName } from "./calc";
+import { buildStub, linePortions, openDailyOrders, payForTech, stubPdfName, trackingMode, weeklyOrdersFor } from "./calc";
+import { splitInHalf, sumMoney } from "./money";
 import { stubPdfBytes } from "./downloadStubPdf";
 import type { PayrollData, RepairOrder, Tech } from "./types";
 
@@ -20,6 +21,10 @@ const lonnie: Tech = {
   address: "1027 S Whitney St, Aransas Pass, TX 78336",
   hourlyRate: 25,
   commissionRate: 0.05,
+  localTrip: 15,
+  extendedTrip: 35,
+  mileageRate: 0.7,
+  paySchedule: "weekly",
   payMethod: "zelle",
   initials: "LG",
   active: true,
@@ -43,7 +48,7 @@ function order(partial: Partial<RepairOrder> & Pick<RepairOrder, "id" | "roNumbe
 }
 
 function data(orders: RepairOrder[], payouts: PayrollData["payouts"] = []): PayrollData {
-  return { settings, techs: [lonnie], orders, payouts, changelog: [] };
+  return { settings, techs: [lonnie], orders, payouts, tracking: [], changelog: [] };
 }
 
 describe("pay from the weekly stubs", () => {
@@ -66,7 +71,7 @@ describe("pay from the weekly stubs", () => {
         },
       ],
     });
-    const raised = { ...lonnie, hourlyRate: 40, commissionRate: 0.2 };
+    const raised = { ...lonnie, hourlyRate: 40, commissionRate: 0.2, localTrip: 50, extendedTrip: 90, mileageRate: 3 };
     const pay = payForTech(ro, raised, {
       settings: { ...settings, localTrip: 50, extendedTrip: 90, mileageRate: 3 },
       payouts: [],
@@ -198,7 +203,7 @@ describe("pay from the weekly stubs", () => {
     expect(stub.remaining).toBe(210.24);
     expect(stub.rows[0].statusLine).toBe("Unpaid");
     expect(stub.rows[0].advanceLines[0]).toBe(
-      "Pay advance $40.00 (2026-11-06 ZELLE $40.00). Still owed $68.12",
+      "Pay advance $40.00 (2026-11-06 ZELLE $40.00, confirmation ADV). Still owed $68.12",
     );
   });
 
@@ -239,9 +244,10 @@ describe("pay from the weekly stubs", () => {
       lonnie,
       "2026-10-19",
     );
-    expect(stub.rows[0].statusLine).toBe("Paid daily - 2026-10-24 - ZELLE");
+    expect(stub.rows[0].statusLine).toBe("Paid daily - 2026-10-24 - ZELLE, confirmation Z1");
     expect(stub.rows[0].total).toBe(48.75);
     expect(stub.remaining).toBe(0);
+    expect(new TextDecoder().decode(stubPdfBytes(stub))).toContain("confirmation Z1");
   });
 
   it("keeps week 5 and week 6 historical pay exact, including one advance", () => {
@@ -375,6 +381,250 @@ describe("pay from the weekly stubs", () => {
     expect(stubPdfName(lonnie, "2026-10-19", orders)).toBe("Lonnie Gonzales Week 1 2026-10-19 to 2026-10-25");
     expect(stubPdfName(lonnie, "2026-11-16", orders)).toBe("Lonnie Gonzales Week 5 2026-11-16 to 2026-11-22");
     expect(stubPdfName(lonnie, "2026-11-23", orders)).toBe("Lonnie Gonzales Week 6 2026-11-23 to 2026-11-29");
+  });
+
+  it("pays a separate trip to each tech on the same RO", () => {
+    const brandon: Tech = {
+      ...lonnie,
+      id: "brandon",
+      firstName: "Brandon",
+      lastName: "Hairrel",
+      hourlyRate: 35,
+      initials: "BH",
+    };
+    const ro = order({
+      id: "807",
+      roNumber: "807",
+      completedOn: "2026-12-01",
+      travelKind: "local",
+      travelTechId: "lonnie",
+      lines: [
+        { id: "a", name: "Tune Up", billedHours: 3.3, laborAmount: 412.5, earnableHours: 3.3, techId: "lonnie" },
+        { id: "b", name: "Headlights", billedHours: 1.5, laborAmount: 187.5, earnableHours: 1.5, techId: "brandon" },
+      ],
+      trips: [
+        { id: "t1", techId: "lonnie", travelKind: "local", additionalMiles: 0, tripOverride: null },
+        { id: "t2", techId: "brandon", travelKind: "extended", additionalMiles: 10, tripOverride: null },
+      ],
+    });
+    const pack = { settings, payouts: [] as PayrollData["payouts"] };
+    expect(payForTech(ro, lonnie, pack)).toMatchObject({ flat: 82.5, trip: 15 });
+    expect(payForTech(ro, brandon, pack)).toMatchObject({ flat: 52.5, trip: 42 });
+    const single = { ...ro, trips: undefined };
+    expect(payForTech(single, lonnie, pack)?.trip).toBe(15);
+    expect(payForTech(single, brandon, pack)?.trip).toBe(0);
+    const openPrimary = {
+      ...ro,
+      travelTechId: "",
+      trips: [
+        { id: "t1", techId: "", travelKind: "local" as const, additionalMiles: 0, tripOverride: null },
+        { id: "t2", techId: "brandon", travelKind: "local" as const, additionalMiles: 0, tripOverride: null },
+      ],
+      lines: [{ id: "a", name: "Tune Up", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+    };
+    expect(payForTech(openPrimary, lonnie, pack)?.trip).toBe(15);
+    expect(payForTech(openPrimary, brandon, pack)?.trip).toBe(15);
+  });
+
+  it("uses a percent of billed hours and labor as each tech's earnable share", () => {
+    const brandon: Tech = { ...lonnie, id: "brandon", firstName: "Brandon", lastName: "Hairrel", hourlyRate: 35, initials: "BH" };
+    const plugs = order({
+      id: "807",
+      roNumber: "807",
+      completedOn: "2026-12-01",
+      travelTechId: "",
+      lines: [
+        {
+          id: "plugs",
+          name: "Spark plugs",
+          billedHours: 2.3,
+          laborAmount: 287.5,
+          earnableHours: 2.3,
+          techId: "",
+          shares: [
+            { id: "b", techId: "brandon", percent: 37.39 },
+            { id: "l", techId: "lonnie", percent: 62.61 },
+          ],
+        },
+      ],
+    });
+    expect(linePortions(plugs.lines[0]).map((portion) => portion.earnableHours)).toEqual([0.86, 1.44]);
+    expect(linePortions(plugs.lines[0]).map((portion) => portion.laborAmount)).toEqual([107.5, 180]);
+    const pack = { settings, payouts: [] as PayrollData["payouts"] };
+    expect(payForTech(plugs, brandon, pack)).toMatchObject({ hours: 0.86, flat: 30.1, commission: 5.38 });
+    expect(payForTech(plugs, lonnie, pack)).toMatchObject({ hours: 1.44, flat: 36, commission: 9 });
+  });
+
+  it("pays commission on each tech's share of a split section", () => {
+    const techA: Tech = { ...lonnie, id: "a", firstName: "Tech", lastName: "A", hourlyRate: 25, commissionRate: 0.05 };
+    const techB: Tech = { ...lonnie, id: "b", firstName: "Tech", lastName: "B", hourlyRate: 35, commissionRate: 0.05 };
+    const section = order({
+      id: "split",
+      roNumber: "1",
+      completedOn: "2026-12-01",
+      travelTechId: "",
+      lines: [
+        {
+          id: "pmi",
+          name: "PMI",
+          billedHours: 1,
+          laborAmount: 125,
+          earnableHours: 1,
+          techId: "",
+          shares: [
+            { id: "a", techId: "a", percent: 60 },
+            { id: "b", techId: "b", percent: 40 },
+          ],
+        },
+      ],
+    });
+    const pack = { settings, payouts: [] as PayrollData["payouts"] };
+    expect(linePortions(section.lines[0]).map((portion) => portion.earnableHours)).toEqual([0.6, 0.4]);
+    expect(linePortions(section.lines[0]).map((portion) => portion.laborAmount)).toEqual([75, 50]);
+    expect(payForTech(section, techA, pack)).toMatchObject({ hours: 0.6, flat: 15, commission: 3.75 });
+    expect(payForTech(section, techB, pack)).toMatchObject({ hours: 0.4, flat: 14, commission: 2.5 });
+    expect(payForTech(section, { ...techB, commissionRate: 0.1 }, pack)?.commission).toBe(5);
+    const odd = {
+      ...section.lines[0],
+      shares: [
+        { id: "a", techId: "a", percent: 62.5 },
+        { id: "b", techId: "b", percent: 37.5 },
+      ],
+    };
+    const [first, second] = linePortions(odd);
+    expect(first.laborAmount).toBe(78.13);
+    expect(second.laborAmount).toBe(46.87);
+    expect(first.earnableHours + second.earnableHours).toBe(1);
+    const oddOrder = { ...section, lines: [odd] };
+    expect(payForTech(oddOrder, techA, pack)?.commission).toBe(3.91);
+    expect(payForTech(oddOrder, techB, pack)?.commission).toBe(2.34);
+  });
+
+  it("uses the selected tech's trip rates on a new RO and keeps an older shop trip frozen", () => {
+    const brandon: Tech = {
+      ...lonnie,
+      id: "brandon",
+      firstName: "Brandon",
+      lastName: "Hairrel",
+      hourlyRate: 35,
+      localTrip: 35,
+      extendedTrip: 50,
+      mileageRate: 0.7,
+      initials: "BH",
+    };
+    const fresh = order({
+      id: "new",
+      roNumber: "900",
+      completedOn: "2026-12-01",
+      travelKind: "extended",
+      travelTechId: "brandon",
+      additionalMiles: 10,
+      lines: [{ id: "a", name: "PMI", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "brandon" }],
+    });
+    expect(payForTech(fresh, brandon, { settings, payouts: [] })?.trip).toBe(57);
+    const saved = order({
+      id: "old",
+      roNumber: "767",
+      completedOn: "2026-10-19",
+      travelKind: "local",
+      appliedShop: { localTrip: 15, extendedTrip: 35, mileageRate: 0.7 },
+      rateSnapshot: [{ techId: "lonnie", hourlyRate: 25, commissionRate: 0.05 }],
+      lines: [{ id: "l", name: "Pump", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+    });
+    const moved = { ...lonnie, localTrip: 40, extendedTrip: 80, mileageRate: 2 };
+    expect(payForTech(saved, moved, { settings, payouts: [] })?.trip).toBe(15);
+  });
+
+  it("keeps daily tracking on saved ROs and can move open ones onto the current week", () => {
+    const dailyTech: Tech = { ...lonnie, paySchedule: "daily" };
+    const open = order({
+      id: "d1",
+      roNumber: "810",
+      completedOn: "2026-11-30",
+      rateSnapshot: [{ techId: "lonnie", hourlyRate: 25, commissionRate: 0.05, paySchedule: "daily" }],
+      lines: [{ id: "a", name: "Brakes", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+    });
+    const paid = order({
+      id: "d2",
+      roNumber: "811",
+      completedOn: "2026-11-30",
+      rateSnapshot: [{ techId: "lonnie", hourlyRate: 25, commissionRate: 0.05, paySchedule: "daily" }],
+      lines: [{ id: "b", name: "Oil", billedHours: 1, laborAmount: 80, earnableHours: 1, techId: "lonnie" }],
+    });
+    const legacy = order({
+      id: "w1",
+      roNumber: "767",
+      completedOn: "2026-10-19",
+      lines: [{ id: "c", name: "Pump", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+    });
+    const payroll = data([open, paid, legacy], [
+      {
+        id: "paid-daily",
+        techId: "lonnie",
+        orderId: "d2",
+        amount: 48.75,
+        method: "zelle",
+        confirmation: "Z",
+        paidOn: "2026-11-30",
+        kind: "daily",
+      },
+    ]);
+    expect(trackingMode(open, "lonnie", [])).toBe("daily");
+    expect(trackingMode(legacy, "lonnie", [])).toBe("weekly");
+    expect(openDailyOrders(payroll, dailyTech).map((row) => row.order.id)).toEqual(["d1"]);
+    const moved = {
+      ...payroll,
+      tracking: [{ id: "m", techId: "lonnie", orderId: "d1", mode: "weekly" as const, weekOf: "2026-11-30" }],
+    };
+    expect(trackingMode(open, "lonnie", moved.tracking)).toBe("weekly");
+    expect(weeklyOrdersFor(moved, dailyTech, "2026-11-30").map((row) => row.id)).toContain("d1");
+    expect(buildStub(payroll, dailyTech, "2026-11-30").rows.find((row) => row.orderId === "d2")?.statusLine).toBe(
+      "Paid daily - 2026-11-30 - ZELLE, confirmation Z",
+    );
+  });
+
+  it("deducts an open week advance from the check without changing what the ROs still show as left", () => {
+    const ro = order({
+      id: "900",
+      roNumber: "900",
+      completedOn: "2026-12-01",
+      lines: [{ id: "a", name: "PMI", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+    });
+    const stub = buildStub(
+      data([ro], [
+        {
+          id: "adv",
+          techId: "lonnie",
+          orderId: "",
+          amount: 20,
+          method: "zelle",
+          confirmation: "A",
+          paidOn: "2026-12-01",
+          kind: "advance",
+          weekOf: "2026-11-30",
+        },
+      ]),
+      lonnie,
+      "2026-12-01",
+    );
+    expect(stub.total).toBe(45);
+    expect(stub.remaining).toBe(45);
+    expect(stub.openAdvance).toBe(20);
+    expect(stub.checkDue).toBe(25);
+    expect(stub.settlementNote).toBe(
+      "Pay advance $20.00 (confirmation A) will be deducted from the payout. Check due $25.00.",
+    );
+  });
+
+  it("splits a section in half without changing the total", () => {
+    const [hours, otherHours] = splitInHalf(1.3);
+    const [labor, otherLabor] = splitInHalf(162.41);
+    expect(hours + otherHours).toBeCloseTo(1.3);
+    expect(sumMoney([labor, otherLabor])).toBe(162.41);
+    expect(hours).toBe(0.65);
+    expect(otherHours).toBe(0.65);
+    expect(labor).toBe(81.21);
+    expect(otherLabor).toBe(81.2);
   });
 });
 
