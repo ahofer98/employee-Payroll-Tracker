@@ -197,40 +197,20 @@ function encodePdf(pages: string[][]): Uint8Array {
   return new TextEncoder().encode(output);
 }
 
-type SavePicker = (options: {
-  suggestedName?: string;
-  types?: { description?: string; accept: Record<string, string[]> }[];
-}) => Promise<{
-  createWritable: () => Promise<{ write: (data: Blob) => Promise<void>; close: () => Promise<void> }>;
-}>;
-
-export async function downloadStubPdf(stub: StubModel, filename: string) {
+export function downloadStubPdf(stub: StubModel, filename: string) {
   const name = filename.toLowerCase().endsWith(".pdf") ? filename : `${filename}.pdf`;
   const bytes = stubPdfBytes(stub);
   const buffer = new ArrayBuffer(bytes.byteLength);
   new Uint8Array(buffer).set(bytes);
   const blob = new Blob([buffer], { type: "application/pdf" });
-  const picker = (window as Window & { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
-  if (picker) {
-    try {
-      const handle = await picker({
-        suggestedName: name,
-        types: [{ description: "PDF", accept: { "application/pdf": [".pdf"] } }],
-      });
-      const writable = await handle.createWritable();
-      await writable.write(blob);
-      await writable.close();
-      return;
-    } catch (error) {
-      if (error instanceof DOMException && error.name === "AbortError") return;
-    }
-  }
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
   document.body.appendChild(link);
   link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => {
+    link.remove();
+    URL.revokeObjectURL(url);
+  }, 2000);
 }

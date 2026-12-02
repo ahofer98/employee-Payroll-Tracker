@@ -117,7 +117,7 @@ export function App() {
             <header className="modal-head no-print">
               <h2 id="stub-title">Weekly stub</h2>
               <div className="row-actions">
-                <button type="button" className="ghost" onClick={() => stub && void downloadStubPdf(stub, pdfName)}>
+                <button type="button" className="ghost" onClick={() => stub && downloadStubPdf(stub, pdfName)}>
                   Save PDF
                 </button>
                 <button type="button" className="primary" onClick={() => setStubTech(null)}>
