@@ -31,6 +31,14 @@ export function endOfWeek(iso: string): string {
   return addDays(startOfWeek(iso), 6);
 }
 
+export function weekNumber(firstWeek: string, weekStart: string): number {
+  const start = parseDate(startOfWeek(firstWeek));
+  const target = parseDate(startOfWeek(weekStart));
+  const days = Math.round((target.getTime() - start.getTime()) / 86400000);
+  if (days <= 0) return 1;
+  return Math.floor(days / 7) + 1;
+}
+
 export function weekLabel(start: string): string {
   const end = parseDate(endOfWeek(start));
   const from = parseDate(start);

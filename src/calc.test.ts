@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { buildStub, payForTech } from "./calc";
+import { buildStub, payForTech, stubPdfName } from "./calc";
+import { stubPdfBytes } from "./downloadStubPdf";
 import type { PayrollData, RepairOrder, Tech } from "./types";
 
 const settings = {
@@ -354,7 +355,26 @@ describe("pay from the weekly stubs", () => {
     expect(second.settlementNote).toBe(
       "Pay advance $60.00 is included in the amount paid. Final payout $331.15.",
     );
+    const pdf = new TextDecoder().decode(stubPdfBytes(second));
+    expect(pdf.startsWith("%PDF")).toBe(true);
+    expect(pdf).toContain("Juanita LaHaye");
+    expect(pdf).toContain("$391.15");
+    expect(pdf).toContain("Final payout $331.15");
     expect(roundAdded(first.total, second.total)).toBe(535.53);
+  });
+
+  it("names the PDF with the tech, payroll week, and pay period", () => {
+    const orders = [
+      order({
+        id: "767",
+        roNumber: "767",
+        completedOn: "2026-10-19",
+        lines: [{ id: "l", name: "Job", billedHours: 1, laborAmount: 100, earnableHours: 1, techId: "lonnie" }],
+      }),
+    ];
+    expect(stubPdfName(lonnie, "2026-10-19", orders)).toBe("Lonnie Gonzales Week 1 2026-10-19 to 2026-10-25");
+    expect(stubPdfName(lonnie, "2026-11-16", orders)).toBe("Lonnie Gonzales Week 5 2026-11-16 to 2026-11-22");
+    expect(stubPdfName(lonnie, "2026-11-23", orders)).toBe("Lonnie Gonzales Week 6 2026-11-23 to 2026-11-29");
   });
 });
 

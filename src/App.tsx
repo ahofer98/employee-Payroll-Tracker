@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { PayoutDialog } from "./components/PayoutDialog";
 import { StubSheet } from "./components/Stub";
-import { buildStub } from "./calc";
+import { buildStub, stubPdfName } from "./calc";
+import { downloadStubPdf } from "./downloadStubPdf";
 import { todayIso } from "./dates";
 import { uid } from "./id";
 import { CalendarScreen } from "./screens/CalendarScreen";
@@ -31,10 +32,12 @@ export function App() {
   const [route, setRoute] = useState<Route>({ name: "week", anchor: todayIso() });
   const [stubTech, setStubTech] = useState<{ techId: string; weekStart: string } | null>(null);
   const [payout, setPayout] = useState<PayoutRequest | null>(null);
+  const stubTechRecord = stubTech ? data.techs.find((tech) => tech.id === stubTech.techId) : undefined;
+  const pdfName = stubTech && stubTechRecord ? stubPdfName(stubTechRecord, stubTech.weekStart, data.orders) : "";
 
   if (!ready) return <div className="boot">Loading payroll…</div>;
 
-  const stub = stubTech ? buildStub(data, data.techs.find((tech) => tech.id === stubTech.techId)!, stubTech.weekStart) : null;
+  const stub = stubTech && stubTechRecord ? buildStub(data, stubTechRecord, stubTech.weekStart) : null;
   const payoutTech = payout ? data.techs.find((tech) => tech.id === payout.techId) : undefined;
   const payoutStub = payoutTech && payout ? buildStub(data, payoutTech, payout.weekStart) : null;
 
@@ -114,8 +117,8 @@ export function App() {
             <header className="modal-head no-print">
               <h2 id="stub-title">Weekly stub</h2>
               <div className="row-actions">
-                <button type="button" className="ghost" onClick={() => window.print()}>
-                  Print
+                <button type="button" className="ghost" onClick={() => stub && void downloadStubPdf(stub, pdfName)}>
+                  Save PDF
                 </button>
                 <button type="button" className="primary" onClick={() => setStubTech(null)}>
                   Close

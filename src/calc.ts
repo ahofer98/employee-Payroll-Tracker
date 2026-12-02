@@ -1,4 +1,4 @@
-import { endOfWeek, startOfWeek } from "./dates";
+import { endOfWeek, startOfWeek, weekNumber } from "./dates";
 import { money, percentLabel, roundHours, roundMoney, sumMoney } from "./money";
 import {
   METHOD_LABEL,
@@ -70,6 +70,17 @@ export type StubModel = {
 
 export function techDisplayName(tech: Pick<Tech, "firstName" | "lastName">): string {
   return `${tech.firstName} ${tech.lastName}`.trim();
+}
+
+export function stubPdfName(tech: Tech, weekStart: string, orders: RepairOrder[]): string {
+  const marks = orders.flatMap((order) => {
+    if (!techOnOrder(order, tech.id)) return [];
+    return [order.completedOn, order.historyWeek ?? ""].filter(Boolean);
+  });
+  const first = marks.length ? marks.map((iso) => startOfWeek(iso)).sort()[0] : startOfWeek(weekStart);
+  const start = startOfWeek(weekStart);
+  const safeName = techDisplayName(tech).replace(/[\\/:*?"<>|]+/g, "").trim() || "Tech";
+  return `${safeName} Week ${weekNumber(first, start)} ${start} to ${endOfWeek(start)}`;
 }
 
 export function makeInitials(firstName: string, lastName: string): string {
